@@ -41,7 +41,7 @@ class MainActivity : Activity() {
         })
         codeInput = EditText(this).apply {
             hint = "Enter USSD code, e.g. *170#"; textSize = 18f
-            singleLine = true; setText("*170#")
+            setSingleLine(true); setText("*170#")
         }
         page.addView(codeInput)
         sendButton = Button(this).apply {
@@ -79,7 +79,7 @@ class MainActivity : Activity() {
 
     private fun onSendClicked() {
         val code = codeInput.text.toString().trim()
-        if (!code.matches(Regex("^\\\\*[0-9*]+#$"))) {
+        if (!code.matches(Regex("^\\*[0-9*]+#$"))) {
             codeInput.error = "Enter a valid code, e.g. *170#"; return
         }
         if (checkSelfPermission(Manifest.permission.CALL_PHONE) !=
